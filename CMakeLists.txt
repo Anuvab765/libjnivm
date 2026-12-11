@@ -9,7 +9,9 @@ add_library(baron src/baron/jvm.cpp)
 target_link_libraries(baron fake-jni)
 target_include_directories(jnivm PUBLIC include/)
 target_link_libraries(jnivm PRIVATE ${CMAKE_DL_LIBS})
-set_target_properties(jnivm fake-jni baron PROPERTIES CXX_STANDARD 14 CXX_STANDARD_REQUIRED ON)
+# T3.1a (MAN Two): the project standard is C++20; this library used to pin
+# itself to C++14.  The tests below keep their own standards.
+set_target_properties(jnivm fake-jni baron PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
 if(TARGET logger)
     target_compile_definitions(jnivm PRIVATE HAVE_LOGGER)
     target_link_libraries(jnivm PRIVATE logger)

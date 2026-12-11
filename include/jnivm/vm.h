@@ -4,6 +4,7 @@
 #include <mutex>
 #include <vector>
 #include <unordered_map>
+#include <jnivm/string_hash.h>
 #include <typeindex>
 #include <functional>
 #include <jni.h>
@@ -57,8 +58,11 @@ namespace jnivm {
         // For Generating Stub header files out of captured jni usage
         Namespace np;
 #endif
-        // Map of all classes hooked or implicitly declared
-        std::unordered_map<std::string, std::shared_ptr<Class>> classes;
+        // Map of all classes hooked or implicitly declared.
+        // Looked up by a `const char*` on every FindClass, which a plain
+        // std::unordered_map<std::string, ...> would answer by building a
+        // temporary std::string - see jnivm/string_hash.h.
+        StringMap<std::shared_ptr<Class>> classes;
 
         std::mutex mtx;
         // Stores all global references
